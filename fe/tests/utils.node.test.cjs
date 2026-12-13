@@ -1,0 +1,14 @@
+﻿const test = require('node:test');
+const assert = require('node:assert/strict');
+const { formatDate, filterNotes, validateReport } = require('./utils-under-test.cjs');
+test('formatDate formats a valid date in Indonesian', () => assert.equal(formatDate('2026-09-27'), '27 September 2026'));
+test('formatDate preserves alternate format', () => assert.equal(formatDate('27/09/2026'), '27/09/2026'));
+test('formatDate preserves impossible date', () => assert.equal(formatDate('2026-02-30'), '2026-02-30'));
+const notes=[{title:'Kualitas Udara',body:'Nilai partikulat normal'},{title:'Pemeriksaan Air',body:'pH stabil'}];
+test('filterNotes matches case-insensitively', () => assert.equal(filterNotes(notes,'PARTIKULAT').length,1));
+test('filterNotes returns all for empty query', () => assert.equal(filterNotes(notes,'  ').length,2));
+test('filterNotes returns none when unmatched', () => assert.deepEqual(filterNotes(notes,'reaktor'),[]));
+const report={id:'LAP-9',category:'Air',date:'2026-09-27',status:'Ditinjau',description:'Valid'};
+test('validateReport accepts complete report', () => assert.equal(validateReport(report),true));
+test('validateReport rejects empty field', () => assert.equal(validateReport({...report,status:''}),false));
+test('validateReport rejects malformed input', () => { assert.equal(validateReport(null),false); assert.equal(validateReport({...report,id:42}),false); });

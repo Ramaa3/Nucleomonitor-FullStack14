@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Pemantauan - NucleoMonitor</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="m-0 bg-[#f1f5f9] text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="border-b-4 border-[#22c55e] bg-[#0f172a]">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+
+            <a href="index.html" class="text-2xl font-bold text-white">
+                NucleoMonitor
+                <p class="mt-1 text-xs font-normal text-slate-300">
+                    Sistem Informasi dan Pemantauan PLTN
+                </p>
+            </a>
+
+            <button id="menuButton" type="button"
+                class="cursor-pointer rounded-lg p-2 text-2xl text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-400 md:hidden"
+                aria-label="Buka menu navigasi" aria-controls="navMenu" aria-expanded="false">
+                â˜°
+            </button>
+
+            <div id="navMenu"
+                class="hidden w-full flex-col gap-2 md:flex md:w-auto md:flex-row md:items-center md:gap-4">
+
+                <a href="index.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Dashboard
+                </a>
+
+                <a href="data-pltn.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Data Fasilitas
+                </a>
+
+                <a href="pemantauan.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Pemantauan Lingkungan
+                </a>
+
+                <a href="laporan.html" aria-current="page"
+                    class="rounded-lg bg-slate-800 px-3 py-2 font-semibold text-white">
+                    Laporan Pemantauan
+                </a>
+
+            </div>
+        </div>
+    </nav>
+<!-- Konten Utama -->
+    <main class="mx-auto max-w-7xl space-y-10 px-5 py-10 item-center ">
+
+        <!-- Data eksternal untuk demonstrasi AJAX -->
+        <section class="rounded-2xl border-l-4 border-[#22c55e] bg-white p-6 shadow-sm md:p-8" aria-labelledby="communityNotesTitle">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <span class="inline-block rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-800">Konsumsi API Â· AJAX</span>
+                    <h2 id="communityNotesTitle" class="mt-3 text-2xl font-bold text-[#0f172a]">Catatan komunitas</h2>
+                    <p class="mt-2 max-w-2xl leading-6 text-slate-600">Catatan simulasi yang dimuat secara asinkron dari backend NucleoMonitor. Data ini bukan laporan resmi.</p>
+                </div>
+                <button id="retryCommunityNotes" type="button" class="rounded-lg bg-[#0f172a] px-4 py-2.5 font-semibold text-white transition hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">Muat ulang</button>
+            </div>
+            <label for="communityNotesSearch" class="mt-6 block text-sm font-semibold text-slate-700">Cari catatan</label>
+            <input id="communityNotesSearch" type="search" placeholder="Cari berdasarkan judul atau isi..." class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100" aria-controls="communityNotesList" />
+            <p id="communityNotesStatus" class="mt-4 rounded-lg bg-slate-50 p-4 text-slate-600" role="status" aria-live="polite">Menyiapkan permintaan...</p>
+            <ul id="communityNotesList" class="mt-4 grid gap-4 md:grid-cols-2" aria-label="Daftar catatan komunitas"></ul>
+            <p class="mt-5 text-xs leading-5 text-slate-500">Endpoint: <code>https://jsonplaceholder.typicode.com/posts?_limit=8</code> Â· Metode GET menggunakan Fetch API.</p>
+        </section>
+
+
+        <!-- Section Judul -->
+        <section class="w-full space-y-3">
+            <span class="inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
+                Laporan Pemantauan
+            </span>
+
+            <h1 class="text-3xl font-bold text-[#0f172a]">
+                Laporan Fasilitas PLTN
+            </h1>
+
+            <p class="max-w-3xl leading-7 text-slate-600">
+                Halaman ini digunakan untuk melihat riwayat laporan dan
+                memasukkan laporan pemantauan lingkungan. Seluruh data
+                pada halaman ini merupakan data simulasi untuk keperluan edukasi.
+            </p>
+        </section>
+
+        <!-- Ringkasan -->
+        <section class="grid grid-cols-1 gap-5 md:grid-cols-3">
+
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p class="text-sm text-slate-500">Total Laporan</p>
+                <p id="reportTotalCount" class="mt-2 text-3xl font-bold text-[#0f172a]">3</p>
+                <p class="mt-2 text-sm text-slate-500">Data simulasi</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p class="text-sm text-slate-500">Laporan Ditinjau</p>
+                <p id="reportReviewedCount" class="mt-2 text-3xl font-bold text-green-700">2</p>
+                <p class="mt-2 text-sm text-slate-500">Data simulasi</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                <p class="text-sm text-slate-500">Menunggu Tinjauan</p>
+                <p id="reportPendingCount" class="mt-2 text-3xl font-bold text-amber-600">1</p>
+                <p class="mt-2 text-sm text-slate-500">Data simulasi</p>
+            </div>
+
+        </section>
+
+        <!-- Riwayat Laporan -->
+        <section class="w-full rounded-xl border-l-4 border-[#22c55e] bg-white p-6 shadow-sm">
+            <h2 class="text-xl font-bold text-[#0f172a]">
+                Riwayat Laporan
+            </h2>
+
+            <p class="mt-2 leading-6 text-slate-600">
+                Contoh daftar laporan pemantauan yang telah dicatat.
+            </p>
+
+            <div class="mt-5 w-full overflow-x-auto">
+                <table class="w-full min-w-[650px] border-collapse text-left">
+                    <thead class="bg-[#0f172a] text-white">
+                        <tr>
+                            <th class="p-4">ID Laporan</th>
+                            <th class="p-4">Kategori</th>
+                            <th class="p-4">Tanggal Simulasi</th>
+                            <th class="p-4">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportHistoryBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Form Laporan -->
+        <section class="w-full rounded-xl border-l-4 border-[#22c55e] bg-white p-6 shadow-sm">
+            <h2 class="text-xl font-bold text-[#0f172a]">
+                Tambah Laporan Pemantauan
+            </h2>
+
+            <p class="mt-2 leading-6 text-slate-600">
+                Isi formulir berikut untuk membuat contoh laporan.
+                Laporan baru disimpan oleh backend ke berkas data lokal.
+            </p>
+
+            <button id="toggleReportForm" type="button" aria-expanded="false" aria-controls="reportForm"
+                class="mt-4 rounded-lg bg-[#0f172a] px-5 py-2.5 font-semibold text-white hover:bg-green-700">
+                Tampilkan Form
+            </button>
+
+            <form id="reportForm" class="hidden mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+
+                <div>
+                    <label for="reportId" class="mb-2 block font-medium">
+                        ID Laporan
+                    </label>
+                    <input id="reportId" name="reportId" type="text" placeholder="Contoh: LAP-004" required
+                        class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                </div>
+
+                <div>
+                    <label for="category" class="mb-2 block font-medium">
+                        Kategori Pemantauan
+                    </label>
+                    <select id="category" name="category" required
+                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                        <option value="">Pilih kategori</option>
+                        <option value="Kualitas Udara">Kualitas Udara</option>
+                        <option value="Kualitas Air">Kualitas Air</option>
+                        <option value="Kualitas Tanah">Kualitas Tanah</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="reportDate" class="mb-2 block font-medium">
+                        Tanggal Laporan
+                    </label>
+                    <input id="reportDate" name="reportDate" type="date" required
+                        class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                </div>
+
+                <div>
+                    <label for="reportStatus" class="mb-2 block font-medium">
+                        Status Laporan
+                    </label>
+                    <select id="reportStatus" name="reportStatus" required
+                        class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100">
+                        <option value="Menunggu Tinjauan">Menunggu Tinjauan</option>
+                        <option value="Ditinjau">Ditinjau</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2">
+                    <label for="description" class="mb-2 block font-medium">
+                        Deskripsi Laporan
+                    </label>
+                    <textarea id="description" name="description" rows="4"
+                        placeholder="Tuliskan deskripsi laporan simulasi..." required
+                        class="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-green-500 focus:ring-2 focus:ring-green-100"></textarea>
+                    <button id="draftWithAi" type="button"
+                        class="mt-3 rounded-lg border border-green-700 px-5 py-2.5 font-semibold text-green-800 transition hover:bg-green-50 focus:outline-none focus:ring-2 focus:ring-green-500">
+                        Bantu susun draf dengan AI
+                    </button>
+                    <p class="mt-2 text-sm leading-6 text-slate-500">Deskripsi akan dikirim ke layanan Gemini untuk diproses. Jangan sertakan data pribadi atau rahasia. AI mengusulkan kategori dan merapikan teks; tinjau dan ubah hasilnya sebelum menyimpan. Draf tidak tersimpan otomatis.</p>
+                    <p id="aiDraftStatus" class="mt-3 hidden rounded-lg bg-slate-50 p-4 text-slate-700" role="status" aria-live="polite"></p>
+                </div>
+
+                <div class="md:col-span-2">
+                    <button type="submit"
+                        class="rounded-lg bg-[#0f172a] px-6 py-3 font-semibold text-white transition hover:bg-green-700">
+                        Buat Laporan
+                    </button>
+                </div>
+
+                <p id="formMessage" class="hidden md:col-span-2 rounded-lg bg-green-50 p-4 text-green-800"
+                    role="status"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0f172a] px-5 py-6 text-center text-sm leading-6 text-slate-300">
+        <p>NucleoMonitor â€” Prototype Edukasi Pemantauan PLTN</p>
+        <p>Seluruh informasi dan angka pada halaman ini adalah data simulasi, bukan data operasional nyata.</p>
+    </footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/utils.js"></script><script src="js/data.js"></script><script src="js/main.js"></script><script src="js/laporan.js"></script><script src="js/comunity-notes.js"></script>
+</body>
+
+</html>
+

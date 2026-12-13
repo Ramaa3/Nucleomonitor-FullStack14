@@ -1,0 +1,16 @@
+{
+    "name":  "nucleomonitor-week12",
+    "version":  "1.0.0",
+    "private":  true,
+    "type":  "module",
+    "workspaces":  [
+                       "be",
+                       "fe"
+                   ],
+    "scripts":  {
+                    "dev":  "node scripts/dev.js",
+                    "dev:be":  "npm --prefix be run dev",
+                    "dev:fe":  "npm --prefix fe run dev",
+                    "build":  "npm --prefix fe run build"
+                }
+}

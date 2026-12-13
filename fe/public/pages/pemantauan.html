@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemantauan Lingkungan - NucleoMonitor</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="m-0 bg-[#f1f5f9] text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="border-b-4 border-[#22c55e] bg-[#0f172a]">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+
+            <a href="index.html" class="text-2xl font-bold text-white">
+                NucleoMonitor
+                <p class="mt-1 text-xs font-normal text-slate-300">
+                    Sistem Informasi dan Pemantauan PLTN
+                </p>
+            </a>
+
+            <button id="menuButton" type="button"
+                class="cursor-pointer rounded-lg p-2 text-2xl text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-400 md:hidden"
+                aria-label="Buka menu navigasi" aria-controls="navMenu" aria-expanded="false">
+                ☰
+            </button>
+
+            <div id="navMenu"
+                class="hidden w-full flex-col gap-2 md:flex md:w-auto md:flex-row md:items-center md:gap-4">
+
+                <a href="index.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Dashboard
+                </a>
+
+                <a href="data-pltn.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Data Fasilitas
+                </a>
+
+                <a href="pemantauan.html" aria-current="page"
+                    class="rounded-lg bg-slate-800 px-3 py-2 font-semibold text-white">
+                    Pemantauan Lingkungan
+                </a>
+
+                <a href="laporan.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Laporan Pemantauan
+                </a>
+
+            </div>
+        </div>
+    </nav>
+<main class="mx-auto max-w-7xl space-y-10 px-5 py-10">
+
+        <!-- Header -->
+        <section>
+            <span class="inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
+                Pemantauan Lingkungan
+            </span>
+
+            <h1 class="mt-4 text-3xl font-bold text-[#0f172a] md:text-4xl">
+                Pemantauan Dampak Lingkungan
+            </h1>
+
+            <p class="mt-4 max-w-3xl leading-7 text-slate-600">
+                Halaman ini menampilkan informasi pemantauan kondisi udara,
+                kualitas air, dan kondisi tanah di sekitar fasilitas.
+                Informasi tersebut digunakan untuk membantu mengidentifikasi
+                perubahan lingkungan dan mendukung evaluasi dampaknya.
+            </p>
+        </section>
+
+        <!-- Informasi Pemantauan -->
+        <section class="grid items-center gap-8 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
+
+            <div>
+                <h2 class="text-2xl font-bold text-[#0f172a]">
+                    Informasi Pemantauan Lingkungan
+                </h2>
+
+                <p class="mt-4 leading-7 text-slate-600">
+                    Pemantauan lingkungan dibagi menjadi tiga aspek utama,
+                    yaitu udara, air, dan tanah. Setiap aspek memiliki
+                    indikator yang digunakan untuk mengamati perubahan
+                    kondisi lingkungan.
+                </p>
+
+                <p class="mt-4 leading-7 text-slate-600">
+                    Setiap data pemantauan memiliki ID unik agar informasi
+                    setiap aspek dapat dibedakan dan dikelola dengan mudah
+                    di dalam sistem NucleoMonitor.
+                </p>
+            </div>
+
+            <div class="rounded-xl bg-slate-50 p-6">
+                <h3 class="text-xl font-bold text-[#0f172a]">
+                    Aspek yang Dipantau
+                </h3>
+
+                <div class="mt-5 space-y-4">
+
+                    <div class="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm">
+                        <span class="text-3xl">🌫️</span>
+                        <div>
+                            <p class="font-semibold text-slate-800">Kualitas Udara</p>
+                            <p class="text-sm text-slate-500">
+                                Partikulat dan parameter udara
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm">
+                        <span class="text-3xl">💧</span>
+                        <div>
+                            <p class="font-semibold text-slate-800">Kualitas Air</p>
+                            <p class="text-sm text-slate-500">
+                                pH dan parameter kualitas air
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 rounded-lg bg-white p-4 shadow-sm">
+                        <span class="text-3xl">🌱</span>
+                        <div>
+                            <p class="font-semibold text-slate-800">Kondisi Tanah</p>
+                            <p class="text-sm text-slate-500">
+                                pH dan perubahan karakteristik tanah
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Tabel Data Pemantauan -->
+        <section>
+            <h2 class="text-2xl font-bold text-[#0f172a]">
+                Daftar Data Pemantauan
+            </h2>
+
+            <p class="mt-2 mb-5 text-slate-600">
+                Ringkasan indikator lingkungan berdasarkan masing-masing ID pemantauan.
+            </p>
+            <div class="mb-4">
+                <label for="monitoringFilter" class="mb-2 block font-semibold">Filter jenis pemantauan</label>
+                <select id="monitoringFilter" class="w-full rounded-lg border border-slate-300 bg-white p-3 md:w-64">
+                    <option value="Semua">Semua jenis</option><option value="Udara">Udara</option>
+                    <option value="Air">Air</option><option value="Tanah">Tanah</option>
+                </select>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl bg-white shadow-sm">
+                <table class="w-full border-collapse text-left">
+
+                    <thead class="bg-[#0f172a] text-white">
+                        <tr>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">No.</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">ID Pemantauan</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">Aspek</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">Parameter</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">Nilai</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">Kegiatan</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="monitoringTableBody" class="divide-y divide-slate-200"></tbody>
+                </table>
+            </div>
+
+            <p class="mt-3 text-sm text-slate-500">
+                Seluruh nilai yang ditampilkan merupakan data simulasi,
+                bukan hasil pengukuran lingkungan aktual.
+            </p>
+        </section>
+
+        <!-- Card Pemantauan -->
+        <section>
+
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-[#0f172a]">
+                    Detail Pemantauan Lingkungan
+                </h2>
+
+                <p class="mt-2 text-slate-600">
+                    Informasi fungsi pemantauan pada setiap aspek lingkungan.
+                </p>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Card Udara -->
+                <article
+                    class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                    <img loading="lazy" decoding="async" src="assets/udaraPemantauan.jpg" alt="Foto Udara" class="h-52 w-full object-cover">
+
+                    <div class="flex flex-1 flex-col p-6">
+
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <span class="rounded-md bg-slate-100 px-3 py-1 text-sm font-bold text-slate-700">
+                                ENV-001
+                            </span>
+
+                            <span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-800">
+                                Udara
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-[#0f172a]">
+                            Pemantauan Kualitas Udara
+                        </h3>
+
+                        <p class="mt-2 leading-6 text-slate-600">
+                            Mengamati partikulat dan perubahan parameter
+                            kualitas udara di sekitar fasilitas.
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-200 pt-4 text-sm">
+                            <p>
+                                <span class="font-semibold">Parameter:</span>
+                                PM2.5
+                            </p>
+                            <p>
+                                <span class="font-semibold">Nilai simulasi:</span>
+                                12 µg/m³
+                            </p>
+                            <p>
+                                <span class="font-semibold">Fungsi:</span>
+                                Mengidentifikasi perubahan partikulat udara.
+                            </p>
+                        </div>
+
+                    </div>
+                </article>
+
+                <!-- Card Air -->
+                <article
+                    class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                    <img loading="lazy" decoding="async" src="assets/airPemantauan.jpg" alt="Foto Air" class="h-52 w-full object-cover">
+
+                    <div class="flex flex-1 flex-col p-6">
+
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <span class="rounded-md bg-slate-100 px-3 py-1 text-sm font-bold text-slate-700">
+                                ENV-002
+                            </span>
+
+                            <span class="rounded-full bg-cyan-100 px-3 py-1 text-xs font-semibold text-cyan-800">
+                                Air
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-[#0f172a]">
+                            Pemantauan Kualitas Air
+                        </h3>
+
+                        <p class="mt-2 leading-6 text-slate-600">
+                            Mengamati perubahan pH dan parameter kualitas air
+                            untuk mendukung evaluasi kondisi perairan.
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-200 pt-4 text-sm">
+                            <p>
+                                <span class="font-semibold">Parameter:</span>
+                                pH air
+                            </p>
+                            <p>
+                                <span class="font-semibold">Nilai simulasi:</span>
+                                7,2
+                            </p>
+                            <p>
+                                <span class="font-semibold">Fungsi:</span>
+                                Mengidentifikasi perubahan keasaman air.
+                            </p>
+                        </div>
+
+                    </div>
+                </article>
+
+                <!-- Card Tanah -->
+                <article
+                    class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                    <img loading="lazy" decoding="async" src="assets/tanahpemantauan.jpg" alt="Foto Tanah" class="h-52 w-full object-cover">
+
+                    <div class="flex flex-1 flex-col p-6">
+
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <span class="rounded-md bg-slate-100 px-3 py-1 text-sm font-bold text-slate-700">
+                                ENV-003
+                            </span>
+
+                            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+                                Tanah
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-[#0f172a]">
+                            Pemantauan Kondisi Tanah
+                        </h3>
+
+                        <p class="mt-2 leading-6 text-slate-600">
+                            Mengamati perubahan pH dan karakteristik tanah
+                            di sekitar fasilitas.
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-200 pt-4 text-sm">
+                            <p>
+                                <span class="font-semibold">Parameter:</span>
+                                pH tanah
+                            </p>
+                            <p>
+                                <span class="font-semibold">Nilai simulasi:</span>
+                                6,5
+                            </p>
+                            <p>
+                                <span class="font-semibold">Fungsi:</span>
+                                Mendukung pemeriksaan perubahan kondisi tanah.
+                            </p>
+                        </div>
+
+                    </div>
+                </article>
+            </div>
+        </section>
+
+
+        <!-- Fungsi Sistem -->
+        <section class="w-full rounded-xl border-l-4 border-[#22c55e] bg-white p-6 shadow-sm">
+            <h2 class="text-xl font-bold text-[#0f172a]">
+                Fungsi Sistem Pemantauan
+            </h2>
+
+            <div class="mt-5 grid w-full grid-cols-1 gap-5 md:grid-cols-3">
+                <div class="min-w-0 rounded-lg border border-slate-200 p-5">
+                    <h3 class="text-lg font-semibold text-[#0f172a]">
+                        Deteksi Perubahan
+                    </h3>
+                    <p class="mt-2 leading-7 text-slate-600">
+                        Membantu mengidentifikasi perubahan kondisi udara,
+                        air, dan tanah berdasarkan data pengukuran.
+                    </p>
+                </div>
+
+                <div class="min-w-0 rounded-lg border border-slate-200 p-5">
+                    <h3 class="text-lg font-semibold text-[#0f172a]">
+                        Analisis Tren
+                    </h3>
+                    <p class="mt-2 leading-7 text-slate-600">
+                        Membandingkan hasil pengukuran dari waktu ke waktu
+                        untuk melihat kecenderungan perubahan lingkungan.
+                    </p>
+                </div>
+
+                <div class="min-w-0 rounded-lg border border-slate-200 p-5">
+                    <h3 class="text-lg font-semibold text-[#0f172a]">
+                        Evaluasi Dampak
+                    </h3>
+                    <p class="mt-2 leading-7 text-slate-600">
+                        Mendukung evaluasi potensi dampak lingkungan
+                        dan menentukan kebutuhan pemeriksaan lanjutan.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+    </main>
+    <!-- Footer -->
+    <footer class="mt-10 bg-[#0f172a] px-5 py-6 text-center text-sm leading-6 text-slate-300">
+        <p>&copy; 2026 NucleoMonitor.</p>
+        <p class="mt-1">
+            Data lingkungan yang ditampilkan merupakan data simulasi.
+        </p>
+    </footer>
+    </main>
+
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/utils.js"></script><script src="js/data.js"></script><script src="js/main.js"></script><script src="js/pemantauan.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Fasilitas | NucleoMonitor</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="m-0 bg-[#f1f5f9] text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="border-b-4 border-[#22c55e] bg-[#0f172a]">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-4">
+
+            <a href="index.html" class="text-2xl font-bold text-white">
+                NucleoMonitor
+                <p class="mt-1 text-xs font-normal text-slate-300">
+                    Sistem Informasi dan Pemantauan PLTN
+                </p>
+            </a>
+
+            <button id="menuButton" type="button"
+                class="cursor-pointer rounded-lg p-2 text-2xl text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-green-400 md:hidden"
+                aria-label="Buka menu navigasi" aria-controls="navMenu" aria-expanded="false">
+                ☰
+            </button>
+
+            <div id="navMenu"
+                class="hidden w-full flex-col gap-2 md:flex md:w-auto md:flex-row md:items-center md:gap-4">
+
+                <a href="index.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Dashboard
+                </a>
+
+                <a href="data-pltn.html" aria-current="page"
+                    class="rounded-lg bg-slate-800 px-3 py-2 font-semibold text-white">
+                    Data Fasilitas
+                </a>
+
+                <a href="pemantauan.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Pemantauan Lingkungan
+                </a>
+
+                <a href="laporan.html"
+                    class="rounded-lg px-3 py-2 text-white transition hover:bg-slate-800 hover:text-[#22c55e]">
+                    Laporan Pemantauan
+                </a>
+
+            </div>
+        </div>
+    </nav>
+<main class="mx-auto max-w-7xl space-y-10 px-5 py-10">
+
+        <!-- Header -->
+        <section>
+            <span class="inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-800">
+                Data Fasilitas
+            </span>
+
+            <h1 class="mt-4 text-3xl font-bold text-[#0f172a] md:text-4xl">
+                Data Fasilitas PLTN
+            </h1>
+
+            <p class="mt-4 max-w-3xl leading-7 text-slate-600">
+                Halaman ini menampilkan informasi fasilitas, identitas, lokasi,
+                kapasitas, dan status operasional dalam sistem NucleoMonitor.
+            </p>
+        </section>
+
+        <!-- Denah Fasilitas -->
+        <section class="grid items-center gap-8 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
+
+            <div>
+                <h2 class="text-2xl font-bold text-[#0f172a]">
+                    Informasi Fasilitas
+                </h2>
+
+                <p class="mt-4 leading-7 text-slate-600">
+                    Data fasilitas disusun dalam bentuk tabel dan kartu agar
+                    pengguna dapat melihat informasi setiap fasilitas dengan mudah.
+                </p>
+
+                <p class="mt-4 leading-7 text-slate-600">
+                    Setiap fasilitas memiliki ID unik yang digunakan untuk
+                    membedakan data di dalam sistem.
+                </p>
+            </div>
+
+            <div>
+                <img src="assets/DENAH_FASILITAS.png" alt="Ilustrasi denah fasilitas PLTN"
+                    class="max-h-96 w-full rounded-xl object-contain">
+            </div>
+
+        </section>
+
+        <!-- Tabel Data -->
+        <section>
+            <h2 class="text-2xl font-bold text-[#0f172a]">
+                Daftar Data Fasilitas
+            </h2>
+
+            <p class="mt-2 mb-5 text-slate-600">
+                Ringkasan identitas dan kondisi setiap fasilitas.
+            </p>
+
+            <div class="overflow-x-auto rounded-xl bg-white shadow-sm">
+                <table class="w-full border-collapse text-left">
+                    <thead class="bg-[#0f172a] text-white">
+                        <tr>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">No.</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">ID Fasilitas</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">Nama Fasilitas</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">Lokasi</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">Kapasitas</th>
+                            <th scope="col" class="whitespace-nowrap px-5 py-4">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="facilityTableBody" class="divide-y divide-slate-200"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Card Fasilitas -->
+        <section>
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-[#0f172a]">
+                    Informasi Setiap Fasilitas
+                </h2>
+
+                <p class="mt-2 text-slate-600">
+                    Detail fasilitas berdasarkan data pada tabel.
+                </p>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Card SEN-001 -->
+                <article
+                    class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                    <img loading="lazy" decoding="async" src="assets/card3.jpg" alt="Foto Fasilitas PLTN A" class="h-52 w-full object-cover">
+
+                    <div class="flex flex-1 flex-col p-6">
+
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <span class="rounded-md bg-slate-100 px-3 py-1 text-sm font-bold text-slate-700">
+                                SEN-001
+                            </span>
+
+                            <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
+                                Beroperasi
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-[#0f172a]">
+                            Fasilitas PLTN A
+                        </h3>
+
+                        <p class="mt-2 leading-6 text-slate-600">
+                            Fasilitas pembangkit dengan kapasitas yang tercatat
+                            sebesar 850 MW.
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-200 pt-4 text-sm">
+                            <p>
+                                <span class="font-semibold">Lokasi:</span>
+                                Lokasi A
+                            </p>
+                            <p>
+                                <span class="font-semibold">Kapasitas:</span>
+                                850 MW
+                            </p>
+                            <p>
+                                <span class="font-semibold">Status:</span>
+                                Beroperasi
+                            </p>
+                        </div>
+
+                    </div>
+                </article>
+
+                <!-- Card SEN-002 -->
+                <article
+                    class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                    <img loading="lazy" decoding="async" src="assets/card2.jpg" alt="Foto Fasilitas PLTN B" class="h-52 w-full object-cover">
+
+                    <div class="flex flex-1 flex-col p-6">
+
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <span class="rounded-md bg-slate-100 px-3 py-1 text-sm font-bold text-slate-700">
+                                SEN-002
+                            </span>
+
+                            <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+                                Pemeliharaan
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-[#0f172a]">
+                            Fasilitas PLTN B
+                        </h3>
+
+                        <p class="mt-2 leading-6 text-slate-600">
+                            Fasilitas pembangkit yang sedang menjalani pemeliharaan
+                            dalam data sistem.
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-200 pt-4 text-sm">
+                            <p>
+                                <span class="font-semibold">Lokasi:</span>
+                                Lokasi B
+                            </p>
+                            <p>
+                                <span class="font-semibold">Kapasitas:</span>
+                                1.000 MW
+                            </p>
+                            <p>
+                                <span class="font-semibold">Status:</span>
+                                Pemeliharaan
+                            </p>
+                        </div>
+
+                    </div>
+                </article>
+
+                <!-- Card SEN-003 -->
+                <article
+                    class="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                    <img loading="lazy" decoding="async" src="assets/card1.jpg" alt="Foto Fasilitas PLTN C" class="h-52 w-full object-cover">
+
+                    <div class="flex flex-1 flex-col p-6">
+
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <span class="rounded-md bg-slate-100 px-3 py-1 text-sm font-bold text-slate-700">
+                                SEN-003
+                            </span>
+
+                            <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                                Tidak Aktif
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-[#0f172a]">
+                            Fasilitas PLTN C
+                        </h3>
+
+                        <p class="mt-2 leading-6 text-slate-600">
+                            Fasilitas pembangkit dengan status tidak aktif
+                            dalam data sistem.
+                        </p>
+
+                        <div class="mt-5 space-y-3 border-t border-slate-200 pt-4 text-sm">
+                            <p>
+                                <span class="font-semibold">Lokasi:</span>
+                                Lokasi C
+                            </p>
+                            <p>
+                                <span class="font-semibold">Kapasitas:</span>
+                                750 MW
+                            </p>
+                            <p>
+                                <span class="font-semibold">Status:</span>
+                                Tidak Aktif
+                            </p>
+                        </div>
+
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Informasi Tambahan -->
+        <section class="rounded-xl border-l-4 border-[#22c55e] bg-white p-6 shadow-sm">
+            <h2 class="text-xl font-bold text-[#0f172a]">
+                Informasi Fasilitas
+            </h2>
+
+            <p class="mt-3 leading-7 text-slate-600">
+                Setiap fasilitas memiliki identitas, lokasi, kapasitas, dan status
+                tersendiri. Informasi ini membantu pengguna memahami susunan data
+                fasilitas di dalam sistem NucleoMonitor.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 bg-[#0f172a] px-5 py-6 text-center text-sm leading-6 text-slate-300">
+        <p>&copy; 2026 NucleoMonitor.</p>
+        <p class="mt-1">
+            Data fasilitas yang ditampilkan merupakan data simulasi untuk pembelajaran.
+        </p>
+    </footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/utils.js"></script><script src="js/data.js"></script><script src="js/main.js"></script><script src="js/fasilitas.js"></script>
+</body>
+
+</html>
